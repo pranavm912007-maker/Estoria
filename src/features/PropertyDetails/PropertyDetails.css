@@ -1,0 +1,618 @@
+
+/* PROPERTY DETAILS PAGE */
+
+.property-details-page {
+  min-height: 100vh;
+  padding: 125px 8% 100px;
+  background: #10100f;
+  color: #f5f2ec;
+}
+
+.property-details-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: #aaa69e;
+}
+
+.property-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 17px;
+  border: 1px solid rgba(197,167,123,0.4);
+  background: transparent;
+  color: #e7d7bf;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.property-back:hover {
+  background: #c5a77b;
+  color: #10100f;
+}
+
+.property-details-hero {
+  height: 570px;
+  position: relative;
+  overflow: hidden;
+  background: #252522;
+  border: 1px solid rgba(197,167,123,0.25);
+}
+
+.property-details-hero > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  filter: brightness(0.72);
+}
+
+.property-details-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(0,0,0,0.7),
+    rgba(0,0,0,0.08) 85%
+  );
+}
+
+.property-details-hero-content {
+  position: absolute;
+  left: 65px;
+  bottom: 65px;
+}
+
+.property-details-hero-content > span {
+  color: #e3c9a5;
+  font-size: 10px;
+  letter-spacing: 3px;
+}
+
+.property-details-hero-content h1 {
+  margin-top: 18px;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(42px, 6vw, 76px);
+  font-weight: 400;
+  line-height: 1.1;
+}
+
+.property-details-hero-content p {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 20px;
+  color: rgba(255,255,255,0.8);
+  font-size: 12px;
+}
+
+.property-details-price {
+  position: absolute;
+  right: 35px;
+  bottom: 35px;
+  padding: 22px 27px;
+  background: rgba(15,15,14,0.72);
+  border: 1px solid rgba(255,255,255,0.2);
+  backdrop-filter: blur(12px);
+}
+
+.property-details-price span,
+.property-details-price strong {
+  display: block;
+}
+
+.property-details-price span {
+  color: #c5a77b;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.property-details-price strong {
+  margin-top: 9px;
+  font-size: 23px;
+  font-weight: 500;
+}
+
+.property-details-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 100px;
+  padding-top: 100px;
+}
+
+.property-details-main h2 {
+  margin-top: 25px;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(38px, 5vw, 60px);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.property-details-main h2 span {
+  color: #c5a77b;
+  font-style: italic;
+}
+
+.property-description {
+  max-width: 620px;
+  margin-top: 28px;
+  color: #aaa69e;
+  font-size: 13px;
+  line-height: 2;
+}
+
+.property-highlights {
+  margin-top: 55px;
+  padding-top: 30px;
+  border-top: 1px solid rgba(255,255,255,0.12);
+}
+
+.property-highlights h3,
+.property-specifications h3 {
+  margin-bottom: 25px;
+  font-family: "Playfair Display", serif;
+  font-size: 26px;
+  font-weight: 400;
+}
+
+.property-highlights > div {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-top: 18px;
+  color: #c4c0b8;
+  font-size: 12px;
+}
+
+.property-highlights svg {
+  color: #c5a77b;
+}
+
+.property-specifications {
+  padding: 30px;
+  border: 1px solid rgba(197,167,123,0.25);
+  background: #171715;
+  align-self: start;
+}
+
+.property-specifications h3 {
+  margin-top: 18px;
+}
+
+.specification-item {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  padding: 19px 0;
+  border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+.specification-item > svg {
+  color: #c5a77b;
+  stroke-width: 1.4;
+}
+
+.specification-item strong,
+.specification-item span {
+  display: block;
+}
+
+.specification-item strong {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.specification-item span {
+  margin-top: 5px;
+  color: #99968f;
+  font-size: 10px;
+}
+
+.property-explore-3d {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 25px;
+  padding: 18px 20px;
+  border: 1px solid #c5a77b;
+  background: #c5a77b;
+  color: #10100f;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  transition: 0.35s ease;
+}
+
+.property-explore-3d:hover {
+  background: transparent;
+  color: #c5a77b;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+  .property-details-content {
+    grid-template-columns: 1fr;
+    gap: 55px;
+  }
+
+  .property-specifications {
+    max-width: 550px;
+  }
+}
+
+@media (max-width: 600px) {
+  .property-details-page {
+    padding: 100px 6% 65px;
+  }
+
+  .property-details-top {
+    align-items: flex-start;
+    gap: 15px;
+    font-size: 8px;
+  }
+
+  .property-details-hero {
+    height: 490px;
+  }
+
+  .property-details-hero-content {
+    left: 25px;
+    right: 25px;
+    bottom: 110px;
+  }
+
+  .property-details-hero-content h1 {
+    font-size: 43px;
+  }
+
+  .property-details-price {
+    left: 25px;
+    right: auto;
+    bottom: 22px;
+    padding: 13px 17px;
+  }
+
+  .property-details-price strong {
+    font-size: 19px;
+  }
+
+  .property-details-content {
+    padding-top: 65px;
+    gap: 45px;
+  }
+
+  .property-details-main h2 {
+    font-size: 39px;
+  }
+
+  .property-specifications {
+    padding: 23px;
+  }
+}
+
+
+/* Private Viewing Booking Strip */
+
+.property-booking-strip {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  margin: 55px 7% 20px;
+  padding: 30px 35px;
+  background:
+    linear-gradient(
+      110deg,
+      rgba(197, 168, 121, 0.11),
+      rgba(255, 255, 255, 0.025)
+    );
+  border: 1px solid rgba(197, 168, 121, 0.22);
+}
+
+.property-booking-strip > div > span {
+  color: #c5a879;
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.property-booking-strip h3 {
+  margin: 10px 0 7px;
+  color: #f0ece5;
+  font-family: Georgia, serif;
+  font-size: 25px;
+  font-weight: 400;
+}
+
+.property-booking-strip p {
+  margin: 0;
+  color: #99958e;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.property-booking-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  flex-shrink: 0;
+  padding: 17px 22px;
+  color: #171613;
+  background: #c5a879;
+  border: 1px solid #c5a879;
+  cursor: pointer;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  transition: all 0.3s ease;
+}
+
+.property-booking-button:hover {
+  color: #d8c19b;
+  background: transparent;
+}
+
+.property-booking-button svg {
+  transition: transform 0.3s ease;
+}
+
+.property-booking-button:hover svg:last-child {
+  transform: translate(3px, -3px);
+}
+
+@media (max-width: 700px) {
+  .property-booking-strip {
+    align-items: flex-start;
+    flex-direction: column;
+    margin: 35px 5% 10px;
+    padding: 25px 22px;
+  }
+
+  .property-booking-button {
+    width: 100%;
+    padding: 17px 12px;
+  }
+}
+
+
+/* COMPACT PROPERTY OVERVIEW + AMENITIES LAYOUT */
+
+.property-details-content {
+  grid-template-columns: minmax(0, 1.2fr) minmax(220px, 0.75fr) minmax(250px, 0.9fr);
+  gap: 28px;
+  align-items: start;
+}
+
+.property-details-main h2 {
+  font-size: clamp(32px, 3.2vw, 45px);
+}
+
+.property-details-main .property-description {
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.property-details-main .property-highlights {
+  margin-top: 35px;
+}
+
+.property-details-main .property-highlights > div {
+  font-size: 11px;
+}
+
+.property-specifications {
+  padding: 24px 20px;
+}
+
+.property-specifications h3 {
+  font-size: 23px;
+}
+
+.specification-item {
+  gap: 12px;
+  padding: 15px 0;
+}
+
+/* Amenities panel */
+
+.property-amenities {
+  padding: 25px 20px;
+  background: #171715;
+  border: 1px solid rgba(197, 167, 123, 0.25);
+}
+
+.property-amenities::before {
+  display: none;
+}
+
+.amenities-heading {
+  margin: 0 0 22px;
+  text-align: left;
+}
+
+.amenities-heading > span {
+  font-size: 8px;
+  letter-spacing: 1.5px;
+}
+
+.amenities-heading h2 {
+  margin: 13px 0;
+  font-size: 27px;
+  line-height: 1.25;
+}
+
+.amenities-heading p {
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.amenities-grid {
+  grid-template-columns: 1fr;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-left: 0;
+}
+
+.amenity-card {
+  min-height: auto;
+  padding: 17px 12px;
+  border-right: 0;
+}
+
+.amenity-number {
+  top: 17px;
+  right: 12px;
+}
+
+.amenity-icon {
+  width: 38px;
+  height: 38px;
+  margin-bottom: 12px;
+}
+
+.amenity-icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+.amenity-card h3 {
+  font-size: 17px;
+  margin-bottom: 5px;
+}
+
+.amenity-card p {
+  font-size: 10px;
+}
+
+/* Tablet */
+
+@media (max-width: 1100px) {
+  .property-details-content {
+    grid-template-columns: minmax(0, 1fr) minmax(240px, 0.8fr);
+    gap: 35px;
+  }
+
+  .property-amenities {
+    grid-column: 1 / -1;
+  }
+
+  .amenities-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .amenity-card {
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 700px) {
+  .property-details-content {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .property-amenities {
+    grid-column: auto;
+  }
+
+  .amenities-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+
+/* EXTRA COMPACT AMENITIES */
+
+.property-details-content {
+  grid-template-columns: minmax(0, 1.05fr) minmax(210px, 0.75fr) minmax(300px, 1.1fr);
+  gap: 22px;
+}
+
+.property-amenities {
+  padding: 20px 16px;
+}
+
+.amenities-heading {
+  margin-bottom: 15px;
+}
+
+.amenities-heading h2 {
+  font-size: 23px;
+  margin: 10px 0;
+}
+
+.amenities-heading p {
+  font-size: 10px;
+}
+
+.amenities-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.amenity-card {
+  min-height: 125px;
+  padding: 13px 10px;
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.amenity-number {
+  top: 10px;
+  right: 9px;
+  font-size: 8px;
+}
+
+.amenity-icon {
+  width: 30px;
+  height: 30px;
+  margin-bottom: 9px;
+}
+
+.amenity-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.amenity-card h3 {
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.amenity-card p {
+  font-size: 9px;
+  line-height: 1.5;
+}
+
+@media (max-width: 1100px) {
+  .property-details-content {
+    grid-template-columns: minmax(0, 1fr) minmax(240px, 0.8fr);
+  }
+
+  .property-amenities {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 700px) {
+  .property-details-content {
+    grid-template-columns: 1fr;
+  }
+
+  .amenities-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+

@@ -1,4 +1,5 @@
-import { useState } from "react";
+
+import { useEffect, useRef, useState } from "react";
 
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
@@ -12,8 +13,72 @@ import IntroAnimation from "./features/IntroAnimation/IntroAnimation";
 import ScrollProgress from "./features/ScrollProgress/ScrollProgress";
 import SectionTransitions from "./features/SectionTransitions/SectionTransitions";
 
+import PropertyDetails from "./features/PropertyDetails/PropertyDetails";
+import "./features/PropertyDetails/PropertyDetails.css";
+
+import PrivateViewing from "./features/PrivateViewing/PrivateViewing";
+import LocationMap from "./features/LocationMap/LocationMap";
+
+import properties from "./data/properties";
+
 function App() {
   const [showIntro, setShowIntro] = useState(true);
+  const [selectedProperty, setSelectedProperty] = useState(null);
+  const [selectedTourId, setSelectedTourId] = useState("glass-pavilion");
+  const [selectedViewingProperty, setSelectedViewingProperty] = useState(null);
+  const [selectedMapProperty, setSelectedMapProperty] = useState(null);
+
+  const previousScrollPosition = useRef(0);
+
+  useEffect(() => {
+    if (selectedProperty) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else if (selectedViewingProperty) {
+      requestAnimationFrame(() => {
+        document.getElementById("private-viewing")?.scrollIntoView({
+          behavior: "smooth",
+        });
+      });
+    } else if (selectedMapProperty) {
+      requestAnimationFrame(() => {
+        document.getElementById("location-map")?.scrollIntoView({
+          behavior: "smooth",
+        });
+      });
+    } else if (selectedTourId) {
+      requestAnimationFrame(() => {
+        document.getElementById("virtual-tour")?.scrollIntoView({
+          behavior: "smooth",
+        });
+      });
+    }
+  }, [
+    selectedProperty,
+    selectedTourId,
+    selectedViewingProperty,
+    selectedMapProperty,
+  ]);
+
+  const handleExplore3D = (property) => {
+    setSelectedViewingProperty(null);
+    setSelectedMapProperty(null);
+    setSelectedTourId(property.tourId);
+    setSelectedProperty(null);
+  };
+
+  const handleBookViewing = (property) => {
+    setSelectedViewingProperty(property);
+    setSelectedMapProperty(null);
+    setSelectedTourId("");
+    setSelectedProperty(null);
+  };
+
+  const handleViewLocation = (property) => {
+    setSelectedViewingProperty(null);
+    setSelectedTourId("");
+    setSelectedMapProperty(property);
+    setSelectedProperty(null);
+  };
 
   return (
     <>
@@ -23,26 +88,71 @@ function App() {
         <IntroAnimation onComplete={() => setShowIntro(false)} />
       )}
 
-      <Navbar />
+      {!selectedProperty && <Navbar />}
 
-      <main>
-        <Hero />
-        <SectionTransitions />
+      {selectedProperty ? (
+        <PropertyDetails
+          property={selectedProperty}
+          onBack={() => {
+            setSelectedTourId("");
+            setSelectedProperty(null);
+            setSelectedViewingProperty(null);
+            setSelectedMapProperty(null);
 
-        <Properties />
-        <SectionTransitions />
+            requestAnimationFrame(() => {
+              window.scrollTo({
+                top: previousScrollPosition.current,
+                behavior: "smooth",
+              });
+            });
+          }}
+          onExplore3D={handleExplore3D}
+          onBookViewing={handleBookViewing}
+          onViewLocation={handleViewLocation}
+        />
+      ) : (
+        <main>
+          <Hero />
+          <SectionTransitions />
 
-        <Explore />
-        <SectionTransitions />
+          <Properties
+            onExplore={(property) => {
+              previousScrollPosition.current = window.scrollY;
+              setSelectedViewingProperty(null);
+              setSelectedMapProperty(null);
+              setSelectedProperty(property);
+            }}
+          />
 
-        <VirtualTour />
-        <SectionTransitions />
+          <SectionTransitions />
 
-        <About />
-        <SectionTransitions />
+          <PrivateViewing
+            properties={properties}
+            selectedProperty={selectedViewingProperty}
+          />
 
-        <Contact />
-      </main>
+          <SectionTransitions />
+
+          <Explore />
+          <SectionTransitions />
+
+          <VirtualTour selectedPropertyId={selectedTourId} />
+          <SectionTransitions />
+
+          <LocationMap
+            properties={properties}
+            selectedProperty={selectedMapProperty}
+            onSelectProperty={setSelectedMapProperty}
+          />
+
+          <SectionTransitions />
+
+          <About />
+          <SectionTransitions />
+
+          <Contact />
+        </main>
+      )}
     </>
   );
 }

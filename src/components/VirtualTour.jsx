@@ -32,7 +32,7 @@ const properties = [
   countrysideEstate,
 ];
 
-export default function VirtualTour() {
+export default function VirtualTour({ selectedPropertyId }) {
   const viewerRef = useRef(null);
   const viewerInstance = useRef(null);
 
@@ -49,39 +49,58 @@ export default function VirtualTour() {
     scenes.find((scene) => scene.id === activeScene) ||
     scenes[0];
 
+  // Load the property selected from the Property Details page.
+  useEffect(() => {
+    if (!selectedPropertyId) return;
+
+    const selected = properties.find(
+      (item) => item.id === selectedPropertyId
+    );
+
+    if (selected) {
+      setActiveProperty(selected.id);
+      setActiveScene(selected.scenes[0]?.id || "");
+    }
+  }, [selectedPropertyId]);
+
   useEffect(() => {
     if (!viewerRef.current || !scenes.length) return;
 
-    const viewer = new Viewer({
-      container: viewerRef.current,
-      panorama: scenes[0].panorama,
-      caption: "ESTORIA — VIRTUAL ESTATE TOUR",
-      navbar: false,
-      defaultZoomLvl: 0,
-      mousewheel: true,
-      plugins: [
-        [
-          VirtualTourPlugin,
-          {
+    let viewer;
+
+    const initializeViewer = async () => {
+      viewer = new Viewer({
+        container: viewerRef.current,
+        caption: "ESTORIA — VIRTUAL ESTATE TOUR",
+        navbar: false,
+        defaultZoomLvl: 0,
+        mousewheel: true,
+        plugins: [
+          VirtualTourPlugin.withConfig({
             positionMode: "manual",
             renderMode: "3d",
             nodes: scenes,
             startNodeId: scenes[0].id,
-          },
+          }),
         ],
-      ],
-    });
+      });
 
-    viewerInstance.current = viewer;
+      viewerInstance.current = viewer;
 
-    const virtualTour = viewer.getPlugin(VirtualTourPlugin);
+      const virtualTour = viewer.getPlugin(VirtualTourPlugin);
 
-    virtualTour.addEventListener("node-changed", (event) => {
-      setActiveScene(event.node.id);
-    });
+      virtualTour.addEventListener("node-changed", (event) => {
+        setActiveScene(event.node.id);
+      });
+    };
+
+    initializeViewer();
 
     return () => {
-      viewer.destroy();
+      if (viewer) {
+        viewer.destroy();
+      }
+
       viewerInstance.current = null;
     };
   }, [activeProperty]);

@@ -93,8 +93,9 @@ export default function Hero() {
             <ArrowUpRight size={18} />
           </a>
 
-          <a href="#explore" className="hero-secondary">
+          <a href="#virtual-tour" className="hero-secondary">
             Discover 360°
+            <ArrowUpRight size={18} />
           </a>
         </div>
       </div>
