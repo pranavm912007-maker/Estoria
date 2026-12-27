@@ -1,4 +1,3 @@
-
 import { useEffect, useRef, useState } from "react";
 
 import Navbar from "./components/Navbar";
@@ -18,6 +17,8 @@ import "./features/PropertyDetails/PropertyDetails.css";
 
 import PrivateViewing from "./features/PrivateViewing/PrivateViewing";
 import LocationMap from "./features/LocationMap/LocationMap";
+
+import AIConcierge from "./features/AIConcierge/AIConcierge";
 
 import properties from "./data/properties";
 
@@ -153,6 +154,12 @@ function App() {
           <Contact />
         </main>
       )}
+
+      {/* GLOBAL AI CONCIERGE */}
+      <AIConcierge
+        properties={properties}
+        visible={!showIntro}
+      />
     </>
   );
 }
