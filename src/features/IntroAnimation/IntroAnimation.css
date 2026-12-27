@@ -1,0 +1,56 @@
+.intro-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #10100f;
+}
+
+.intro-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.intro-logo {
+  margin: 0;
+  color: #f5f2ec;
+  font-family: "Playfair Display", serif;
+  font-size: clamp(42px, 8vw, 76px);
+  font-weight: 500;
+  letter-spacing: 8px;
+}
+
+.intro-logo span {
+  color: #c5a77b;
+}
+
+.intro-line {
+  width: 100px;
+  height: 1px;
+  margin-top: 22px;
+  background: #c5a77b;
+  transform-origin: center;
+}
+
+.intro-tagline {
+  margin-top: 20px;
+  color: #aaa69e;
+  font-size: 10px;
+  letter-spacing: 4px;
+  font-weight: 400;
+}
+
+@media (max-width: 600px) {
+  .intro-logo {
+    letter-spacing: 5px;
+  }
+
+  .intro-tagline {
+    font-size: 9px;
+    letter-spacing: 2.5px;
+  }
+}

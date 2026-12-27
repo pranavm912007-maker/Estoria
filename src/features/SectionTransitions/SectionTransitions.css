@@ -1,0 +1,27 @@
+.section-atmosphere {
+  position: relative;
+  width: 100%;
+  height: 90px;
+  overflow: hidden;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(197, 167, 123, 0.025),
+    transparent
+  );
+}
+
+.section-atmosphere-glow {
+  position: absolute;
+  width: 60%;
+  height: 100%;
+  left: 20%;
+  top: 0;
+  background: radial-gradient(
+    ellipse,
+    rgba(197, 167, 123, 0.09),
+    transparent 70%
+  );
+  filter: blur(30px);
+}
