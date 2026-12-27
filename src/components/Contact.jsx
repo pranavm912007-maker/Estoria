@@ -1,4 +1,5 @@
 
+import { useState } from "react";
 import {
   ArrowUpRight,
   Mail,
@@ -6,7 +7,11 @@ import {
   MapPin,
 } from "lucide-react";
 
+import EnquiryForm from "../features/EnquiryForm/EnquiryForm";
+
 export default function Contact() {
+  const [showEnquiry, setShowEnquiry] = useState(false);
+
   return (
     <>
       <section className="contact-section" id="contact">
@@ -27,8 +32,12 @@ export default function Contact() {
           </p>
 
           <a
-            href="mailto:hello@estoria.com"
+            href="#contact"
             className="contact-button"
+            onClick={(e) => {
+              e.preventDefault();
+              setShowEnquiry(true);
+            }}
           >
             Start a Conversation
             <ArrowUpRight size={19} />
@@ -85,6 +94,10 @@ export default function Contact() {
           <a href="#home">BACK TO TOP ↑</a>
         </div>
       </footer>
+
+      {showEnquiry && (
+        <EnquiryForm onClose={() => setShowEnquiry(false)} />
+      )}
     </>
   );
 }
