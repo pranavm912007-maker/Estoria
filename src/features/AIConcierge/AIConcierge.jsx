@@ -2,12 +2,11 @@
 import { useEffect, useRef, useState } from "react";
 
 import {
-  MessageCircle,
   X,
-  Sparkles,
   ShieldCheck,
   Send,
   ArrowUpRight,
+  MessageCircle,
 } from "lucide-react";
 
 import { getConciergeResponse } from "./conciergeLogic";
@@ -18,6 +17,16 @@ import {
 } from "./conciergeData";
 
 import "./AIConcierge.css";
+
+function ConciergeMark() {
+  return (
+    <span className="ai-concierge-mark" aria-hidden="true">
+      <span className="ai-concierge-mark-letter">E</span>
+      <span className="ai-concierge-mark-orbit" />
+      <span className="ai-concierge-mark-point" />
+    </span>
+  );
+}
 
 export default function AIConcierge({
   properties = [],
@@ -33,6 +42,9 @@ export default function AIConcierge({
       text: conciergeWelcome.message,
     },
   ]);
+
+  // Remembers the last property discussed
+  const [lastProperty, setLastProperty] = useState(null);
 
   const messagesEndRef = useRef(null);
 
@@ -74,10 +86,39 @@ export default function AIConcierge({
     setIsTyping(true);
 
     window.setTimeout(() => {
+      const normalizedQuestion = question.toLowerCase();
+
+      // Check whether the visitor is asking a follow-up
+      const isFollowUp =
+        lastProperty &&
+        /^(what about|and|its|it|that|this|tell me more|how about|does it|is it|what is its|what are its|how many|show me its)/i.test(
+          normalizedQuestion
+        );
+
+      const contextualQuestion = isFollowUp
+        ? `${lastProperty.name} ${question}`
+        : question;
+
+      // Generate the response
       const response = getConciergeResponse(
-        question,
+        contextualQuestion,
         properties
       );
+
+      // Identify the property mentioned in this question
+      const mentionedProperty = properties.find((property) => {
+        const name = property.name.toLowerCase();
+        const shortName = name.replace(/^the\s+/, "");
+
+        return (
+          normalizedQuestion.includes(name) ||
+          normalizedQuestion.includes(shortName)
+        );
+      });
+
+      if (mentionedProperty) {
+        setLastProperty(mentionedProperty);
+      }
 
       setMessages((previous) => [
         ...previous,
@@ -88,7 +129,7 @@ export default function AIConcierge({
       ]);
 
       setIsTyping(false);
-    }, 650);
+    }, 850);
   };
 
   if (!visible) return null;
@@ -96,7 +137,7 @@ export default function AIConcierge({
   return (
     <div className="ai-concierge">
 
-      {/* FLOATING BUTTON */}
+      {/* FLOATING ASSISTANT BUTTON */}
 
       {!isOpen && (
         <button
@@ -106,10 +147,15 @@ export default function AIConcierge({
           type="button"
         >
           <span className="ai-concierge-trigger-glow" />
+          <span className="ai-concierge-trigger-ring" />
 
-          <Sparkles size={23} />
+          <ConciergeMark />
 
           <span className="ai-concierge-online" />
+
+          <span className="ai-concierge-tooltip">
+            ESTORIA CONCIERGE
+          </span>
         </button>
       )}
 
@@ -126,12 +172,11 @@ export default function AIConcierge({
 
           <div className="ai-concierge-header">
             <div className="ai-concierge-brand">
-
               <div className="ai-concierge-brand-icon">
-                <Sparkles size={21} />
+                <ConciergeMark />
               </div>
 
-              <div>
+              <div className="ai-concierge-brand-info">
                 <h3>ESTORIA</h3>
 
                 <span>
@@ -139,7 +184,6 @@ export default function AIConcierge({
                   YOUR PERSONAL CONCIERGE
                 </span>
               </div>
-
             </div>
 
             <button
@@ -154,15 +198,17 @@ export default function AIConcierge({
 
           {/* CHAT BODY */}
 
-          <div className="ai-concierge-body ai-concierge-chat-body">
+          <div
+            className="ai-concierge-body ai-concierge-chat-body"
+            aria-live="polite"
+          >
 
             {/* WELCOME SCREEN */}
 
             {messages.length === 1 && (
               <div className="ai-concierge-welcome">
-
                 <div className="ai-concierge-welcome-icon">
-                  <Sparkles size={25} />
+                  <ConciergeMark />
                 </div>
 
                 <span className="ai-concierge-eyebrow">
@@ -181,14 +227,13 @@ export default function AIConcierge({
 
                 <div className="ai-concierge-capability">
                   <ShieldCheck size={17} />
-
                   <span>
                     Your property discovery, made simpler.
                   </span>
                 </div>
 
                 <div className="ai-concierge-property-count">
-                  EXPLORE OUR COLLECTION
+                  <span>EXPLORE OUR COLLECTION</span>
 
                   <strong>
                     {properties.length} EXCLUSIVE PROPERTIES
@@ -196,7 +241,9 @@ export default function AIConcierge({
                 </div>
 
                 <div className="ai-concierge-suggestions">
-                  <span>YOU CAN ASK ME</span>
+                  <span className="ai-concierge-suggestions-label">
+                    YOU CAN ASK ME
+                  </span>
 
                   {suggestedQuestions.map((item) => (
                     <button
@@ -209,42 +256,42 @@ export default function AIConcierge({
                     </button>
                   ))}
                 </div>
-
               </div>
             )}
 
             {/* CONVERSATION MESSAGES */}
 
             <div className="ai-concierge-messages">
-
               {messages.length > 1 &&
                 messages.slice(1).map((message, index) => (
                   <div
-                    key={index}
+                    key={`${message.role}-${index}`}
                     className={`ai-concierge-message ${
                       message.role === "user"
                         ? "user-message"
                         : "assistant-message"
                     }`}
+                    style={{
+                      animationDelay: `${Math.min(index, 5) * 45}ms`,
+                    }}
                   >
-
                     {message.role === "assistant" && (
                       <span className="ai-message-label">
+                        <span className="ai-message-label-dot" />
                         ESTORIA CONCIERGE
                       </span>
                     )}
 
                     <p>{message.text}</p>
-
                   </div>
                 ))}
 
               {/* TYPING INDICATOR */}
 
               {isTyping && (
-                <div className="ai-concierge-message assistant-message">
-
+                <div className="ai-concierge-message assistant-message ai-concierge-typing-message">
                   <span className="ai-message-label">
+                    <span className="ai-message-label-dot" />
                     ESTORIA CONCIERGE
                   </span>
 
@@ -253,20 +300,16 @@ export default function AIConcierge({
                     <span />
                     <span />
                   </div>
-
                 </div>
               )}
 
               <div ref={messagesEndRef} />
-
             </div>
-
           </div>
 
           {/* INPUT AREA */}
 
           <div className="ai-concierge-input-area">
-
             <form
               className="ai-concierge-input-form"
               onSubmit={(event) => {
@@ -274,7 +317,6 @@ export default function AIConcierge({
                 sendMessage();
               }}
             >
-
               <input
                 type="text"
                 value={input}
@@ -289,30 +331,28 @@ export default function AIConcierge({
                 disabled={!input.trim() || isTyping}
                 aria-label="Send message"
               >
-                <Send size={18} />
+                <Send size={17} />
               </button>
-
             </form>
 
             <span className="ai-concierge-input-note">
               ESTORIA PROPERTY ASSISTANCE
             </span>
-
           </div>
 
           {/* FOOTER */}
 
           <div className="ai-concierge-footer">
-            <MessageCircle size={15} />
+            <MessageCircle size={14} />
 
             <span>
               YOUR ESTORIA EXPERIENCE STARTS HERE
             </span>
-          </div>
 
+            <span className="ai-concierge-footer-line" />
+          </div>
         </div>
       )}
-
     </div>
   );
 }

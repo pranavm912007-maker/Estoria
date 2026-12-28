@@ -1,9 +1,17 @@
 
 /* =========================================
    ESTORIA AI CONCIERGE
+   PREMIUM VISUAL EXPERIENCE
 ========================================= */
 
 .ai-concierge {
+  --concierge-gold: #c5a879;
+  --concierge-gold-light: #ead3ad;
+  --concierge-dark: #171715;
+  --concierge-panel: #1d1c19;
+  --concierge-text: #f4f0e9;
+  --concierge-muted: #aaa49a;
+
   position: fixed;
   right: 32px;
   bottom: 32px;
@@ -11,42 +19,129 @@
   font-family: "DM Sans", sans-serif;
 }
 
-/* FLOATING BUTTON */
+/* =========================================
+   CUSTOM ESTORIA MONOGRAM
+========================================= */
+
+.ai-concierge-mark {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  isolation: isolate;
+}
+
+.ai-concierge-mark-letter {
+  position: relative;
+  z-index: 2;
+  color: currentColor;
+  font-family: "Playfair Display", serif;
+  font-size: 28px;
+  font-weight: 500;
+  font-style: italic;
+  line-height: 1;
+  transform: translateX(-1px);
+}
+
+.ai-concierge-mark-orbit {
+  position: absolute;
+  width: 65%;
+  height: 65%;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  opacity: 0.35;
+  transform: rotate(-35deg) scaleX(1.35);
+}
+
+.ai-concierge-mark-point {
+  position: absolute;
+  top: 16%;
+  right: 15%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 8px currentColor;
+}
+
+/* =========================================
+   FLOATING ASSISTANT BUTTON
+========================================= */
 
 .ai-concierge-trigger {
   position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 66px;
-  height: 66px;
-  border: 1px solid rgba(221, 192, 145, 0.75);
+  display: grid;
+  place-items: center;
+  width: 70px;
+  height: 70px;
+  padding: 0;
+  overflow: visible;
+  border: 1px solid rgba(234, 211, 173, 0.8);
   border-radius: 50%;
-  background: linear-gradient(145deg, #dfc69e, #a98554);
-  color: #17140f;
+  background:
+    radial-gradient(
+      circle at 32% 25%,
+      #f0dabb 0%,
+      #d5b889 42%,
+      #a47e4d 100%
+    );
+  color: #211b13;
   cursor: pointer;
   box-shadow:
-    0 8px 30px rgba(0, 0, 0, 0.4),
-    0 0 25px rgba(197, 168, 121, 0.18);
+    0 12px 35px rgba(0, 0, 0, 0.42),
+    0 0 25px rgba(197, 168, 121, 0.2),
+    inset 0 1px 1px rgba(255, 255, 255, 0.45);
+  animation: conciergeFloat 4.5s ease-in-out infinite;
   transition:
-    transform 0.35s ease,
-    box-shadow 0.35s ease;
-  animation: conciergeFloat 4s ease-in-out infinite;
+    background 0.4s ease,
+    border-color 0.4s ease,
+    box-shadow 0.4s ease,
+    transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.ai-concierge-trigger > .ai-concierge-mark {
+  width: 43px;
+  height: 43px;
+  transition: transform 0.45s ease;
+}
+
+.ai-concierge-trigger .ai-concierge-mark-letter {
+  font-size: 33px;
 }
 
 .ai-concierge-trigger:hover {
-  transform: translateY(-5px) scale(1.06);
+  animation-play-state: paused;
+  transform: translateY(-7px) scale(1.08);
+  border-color: #f7e5c6;
   box-shadow:
-    0 12px 35px rgba(0, 0, 0, 0.5),
-    0 0 35px rgba(197, 168, 121, 0.35);
+    0 16px 42px rgba(0, 0, 0, 0.5),
+    0 0 24px rgba(197, 168, 121, 0.4),
+    0 0 55px rgba(197, 168, 121, 0.16);
+}
+
+.ai-concierge-trigger:hover > .ai-concierge-mark {
+  transform: rotate(-12deg) scale(1.1);
+}
+
+.ai-concierge-trigger:active {
+  transform: scale(0.93);
 }
 
 .ai-concierge-trigger-glow {
   position: absolute;
-  inset: -6px;
-  border: 1px solid rgba(197, 168, 121, 0.35);
+  inset: -8px;
+  border: 1px solid rgba(197, 168, 121, 0.45);
   border-radius: 50%;
-  animation: conciergePulse 3s ease-out infinite;
+  animation: conciergePulse 3.5s ease-out infinite;
+  pointer-events: none;
+}
+
+.ai-concierge-trigger-ring {
+  position: absolute;
+  inset: -3px;
+  border: 1px solid rgba(234, 211, 173, 0.2);
+  border-radius: 50%;
   pointer-events: none;
 }
 
@@ -56,81 +151,123 @@
   bottom: 4px;
   width: 12px;
   height: 12px;
-  border: 2px solid #17140f;
+  border: 2px solid #211b13;
   border-radius: 50%;
-  background: #7eb68a;
+  background: #83b88c;
+  box-shadow: 0 0 10px rgba(131, 184, 140, 0.5);
+}
+
+.ai-concierge-tooltip {
+  position: absolute;
+  right: 84px;
+  top: 50%;
+  padding: 10px 13px;
+  border: 1px solid rgba(197, 168, 121, 0.25);
+  border-radius: 5px;
+  background: #1d1c19;
+  color: #e5d4b7;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(8px, -50%);
+  transition:
+    opacity 0.3s ease,
+    transform 0.3s ease;
+}
+
+.ai-concierge-trigger:hover .ai-concierge-tooltip {
+  opacity: 1;
+  transform: translate(0, -50%);
 }
 
 /* FLOATING ANIMATIONS */
 
 @keyframes conciergeFloat {
-  0%, 100% {
+  0%,
+  100% {
     transform: translateY(0);
   }
 
   50% {
-    transform: translateY(-6px);
+    transform: translateY(-7px);
   }
 }
 
 @keyframes conciergePulse {
   0% {
-    transform: scale(0.92);
-    opacity: 0.8;
+    transform: scale(0.9);
+    opacity: 0.7;
   }
 
   100% {
-    transform: scale(1.35);
+    transform: scale(1.42);
     opacity: 0;
   }
 }
 
-/* CHAT WINDOW */
+/* =========================================
+   CHAT WINDOW
+========================================= */
 
 .ai-concierge-window {
   position: absolute;
   right: 0;
-  bottom: 88px;
-  width: 390px;
+  bottom: 92px;
+  display: flex;
+  flex-direction: column;
+  width: 410px;
+  height: min(740px, calc(100dvh - 145px));
   max-width: calc(100vw - 40px);
+  min-height: 300px;
   overflow: hidden;
-  border: 1px solid rgba(197, 168, 121, 0.35);
-  border-radius: 18px;
+  border: 1px solid rgba(197, 168, 121, 0.34);
+  border-radius: 19px;
   background:
     radial-gradient(
       ellipse at top right,
-      rgba(197, 168, 121, 0.09),
-      transparent 45%
+      rgba(197, 168, 121, 0.105),
+      transparent 43%
     ),
-    #171715;
+    linear-gradient(145deg, #1c1b18, #151513);
   box-shadow:
-    0 25px 80px rgba(0, 0, 0, 0.6),
-    0 0 35px rgba(197, 168, 121, 0.08);
-  animation: conciergeAppear 0.35s ease both;
+    0 28px 85px rgba(0, 0, 0, 0.65),
+    0 0 40px rgba(197, 168, 121, 0.07),
+    inset 0 1px 0 rgba(255, 255, 255, 0.035);
   transform-origin: bottom right;
+  animation: conciergeWindowIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-@keyframes conciergeAppear {
+@keyframes conciergeWindowIn {
   from {
     opacity: 0;
-    transform: translateY(15px) scale(0.96);
+    transform: translateY(28px) scale(0.92);
+    filter: blur(5px);
   }
 
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
+    filter: blur(0);
   }
 }
 
-/* HEADER */
+/* =========================================
+   HEADER
+========================================= */
 
 .ai-concierge-header {
+  position: relative;
+  z-index: 2;
   display: flex;
+  flex-shrink: 0;
   align-items: center;
   justify-content: space-between;
-  padding: 21px 23px;
-  border-bottom: 1px solid rgba(197, 168, 121, 0.18);
-  background: rgba(255, 255, 255, 0.015);
+  padding: 19px 22px;
+  border-bottom: 1px solid rgba(197, 168, 121, 0.17);
+  background: rgba(255, 255, 255, 0.018);
 }
 
 .ai-concierge-brand {
@@ -140,119 +277,194 @@
 }
 
 .ai-concierge-brand-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 43px;
-  height: 43px;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 8px;
   border: 1px solid rgba(197, 168, 121, 0.35);
-  border-radius: 12px;
-  background: rgba(197, 168, 121, 0.09);
-  color: #c5a879;
+  border-radius: 13px;
+  background:
+    linear-gradient(
+      145deg,
+      rgba(197, 168, 121, 0.15),
+      rgba(197, 168, 121, 0.035)
+    );
+  color: var(--concierge-gold-light);
+}
+
+.ai-concierge-brand-icon .ai-concierge-mark-letter {
+  font-size: 24px;
 }
 
 .ai-concierge-brand h3 {
-  margin: 0 0 5px;
-  color: #f4f0e9;
+  margin: 0 0 6px;
+  color: var(--concierge-text);
   font-family: "Playfair Display", serif;
-  font-size: 18px;
+  font-size: 19px;
   font-weight: 500;
   letter-spacing: 2px;
 }
 
-.ai-concierge-brand > div:last-child > span {
+.ai-concierge-brand-info > span {
   display: flex;
   align-items: center;
   gap: 7px;
   color: #99958e;
-  font-size: 9px;
-  letter-spacing: 1.4px;
+  font-size: 8px;
+  letter-spacing: 1.35px;
 }
 
 .ai-concierge-status-dot {
   width: 6px;
   height: 6px;
+  flex-shrink: 0;
   border-radius: 50%;
   background: #83b88c;
-  box-shadow: 0 0 8px rgba(131, 184, 140, 0.6);
+  box-shadow: 0 0 9px rgba(131, 184, 140, 0.6);
+  animation: conciergeStatus 2.5s ease-in-out infinite;
+}
+
+@keyframes conciergeStatus {
+  0%,
+  100% {
+    box-shadow: 0 0 5px rgba(131, 184, 140, 0.35);
+  }
+
+  50% {
+    box-shadow: 0 0 12px rgba(131, 184, 140, 0.9);
+  }
 }
 
 .ai-concierge-close {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
+  display: grid;
+  place-items: center;
+  width: 37px;
+  height: 37px;
   border: 1px solid rgba(255, 255, 255, 0.1);
   border-radius: 50%;
   background: transparent;
   color: #b8b2a8;
   cursor: pointer;
-  transition: all 0.25s ease;
+  transition:
+    border-color 0.3s ease,
+    background 0.3s ease,
+    color 0.3s ease,
+    transform 0.35s ease;
 }
 
 .ai-concierge-close:hover {
   border-color: rgba(197, 168, 121, 0.5);
   background: rgba(197, 168, 121, 0.1);
-  color: #e0c49a;
+  color: var(--concierge-gold-light);
   transform: rotate(90deg);
 }
 
-/* WELCOME BODY */
+/* =========================================
+   CHAT BODY / SCROLL AREA
+========================================= */
 
-.ai-concierge-body {
-  padding: 32px 28px 29px;
+.ai-concierge-chat-body {
+  flex: 1;
+  min-height: 0;
+  padding: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(197, 168, 121, 0.3) transparent;
+}
+
+.ai-concierge-chat-body::-webkit-scrollbar {
+  width: 4px;
+}
+
+.ai-concierge-chat-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.ai-concierge-chat-body::-webkit-scrollbar-thumb {
+  border-radius: 10px;
+  background: rgba(197, 168, 121, 0.35);
+}
+
+/* =========================================
+   WELCOME SCREEN
+========================================= */
+
+.ai-concierge-welcome {
+  padding: 28px 25px 25px;
+  animation: conciergeWelcomeIn 0.75s ease both;
+}
+
+@keyframes conciergeWelcomeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .ai-concierge-welcome-icon {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: grid;
+  place-items: center;
   width: 49px;
   height: 49px;
-  margin-bottom: 23px;
-  border: 1px solid rgba(197, 168, 121, 0.35);
-  border-radius: 50%;
-  background: rgba(197, 168, 121, 0.08);
-  color: #c5a879;
+  margin-bottom: 21px;
+  padding: 9px;
+  border: 1px solid rgba(197, 168, 121, 0.32);
+  border-radius: 15px;
+  background: rgba(197, 168, 121, 0.075);
+  color: var(--concierge-gold-light);
+  box-shadow: 0 0 25px rgba(197, 168, 121, 0.06);
+}
+
+.ai-concierge-welcome-icon .ai-concierge-mark-letter {
+  font-size: 26px;
 }
 
 .ai-concierge-eyebrow {
-  color: #c5a879;
+  display: block;
+  margin-bottom: 11px;
+  color: var(--concierge-gold);
   font-size: 9px;
   letter-spacing: 2px;
 }
 
-.ai-concierge-body h2 {
-  margin: 14px 0;
-  color: #f4f0e9;
+.ai-concierge-welcome h2 {
+  margin: 13px 0;
+  color: var(--concierge-text);
   font-family: "Playfair Display", serif;
-  font-size: 37px;
+  font-size: 36px;
   font-weight: 400;
   line-height: 1.2;
 }
 
-.ai-concierge-body h2 span {
-  color: #c5a879;
+.ai-concierge-welcome h2 span {
+  color: var(--concierge-gold-light);
   font-style: italic;
 }
 
-.ai-concierge-body > p {
-  max-width: 300px;
+.ai-concierge-welcome > p {
+  max-width: 320px;
   margin: 0;
-  color: #aaa69f;
-  font-size: 13px;
+  color: var(--concierge-muted);
+  font-size: 12px;
   line-height: 1.85;
 }
 
 .ai-concierge-divider {
   width: 100%;
   height: 1px;
-  margin: 25px 0 19px;
+  margin: 24px 0 19px;
   background: linear-gradient(
     90deg,
     rgba(197, 168, 121, 0.55),
-    rgba(197, 168, 121, 0.04)
+    rgba(197, 168, 121, 0.03)
   );
 }
 
@@ -266,271 +478,222 @@
 
 .ai-concierge-capability svg {
   flex-shrink: 0;
-  color: #c5a879;
+  color: var(--concierge-gold);
 }
 
 .ai-concierge-property-count {
   display: flex;
   flex-direction: column;
   gap: 7px;
-  margin-top: 26px;
-  padding: 15px 17px;
+  margin-top: 23px;
+  padding: 14px 16px;
   border: 1px solid rgba(197, 168, 121, 0.2);
   border-radius: 9px;
   background: rgba(197, 168, 121, 0.045);
+}
+
+.ai-concierge-property-count > span {
   color: #99958e;
-  font-size: 9px;
+  font-size: 8px;
   letter-spacing: 1.5px;
 }
 
 .ai-concierge-property-count strong {
   color: #e5d4b7;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 500;
   letter-spacing: 1px;
 }
 
-/* FOOTER */
-
-.ai-concierge-footer {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 9px;
-  padding: 15px;
-  border-top: 1px solid rgba(197, 168, 121, 0.15);
-  color: #89847c;
-  font-size: 8px;
-  letter-spacing: 1.5px;
-}
-
-.ai-concierge-footer svg {
-  color: #c5a879;
-}
-
-/* RESPONSIVE */
-
-@media (max-width: 600px) {
-  .ai-concierge {
-    right: 18px;
-    bottom: 20px;
-  }
-
-  .ai-concierge-trigger {
-    width: 59px;
-    height: 59px;
-  }
-
-  .ai-concierge-window {
-    width: min(390px, calc(100vw - 36px));
-    bottom: 76px;
-  }
-
-  .ai-concierge-header {
-    padding: 17px 18px;
-  }
-
-  .ai-concierge-body {
-    padding: 26px 22px 24px;
-  }
-
-  .ai-concierge-body h2 {
-    font-size: 33px;
-  }
-}
-
-/* REDUCED MOTION */
-
-@media (prefers-reduced-motion: reduce) {
-  .ai-concierge-trigger,
-  .ai-concierge-trigger-glow,
-  .ai-concierge-window {
-    animation: none;
-  }
-
-  .ai-concierge-trigger,
-  .ai-concierge-close {
-    transition: none;
-  }
-}
-
-
 /* =========================================
-   AI CONCIERGE — CHAT INTERFACE
+   SUGGESTED QUESTIONS
 ========================================= */
-
-.ai-concierge-chat-body {
-  display: flex;
-  flex-direction: column;
-  max-height: min(560px, calc(100vh - 190px));
-  overflow-y: auto;
-  scrollbar-width: thin;
-  scrollbar-color: rgba(197, 168, 121, 0.35) transparent;
-}
-
-.ai-concierge-chat-body::-webkit-scrollbar {
-  width: 5px;
-}
-
-.ai-concierge-chat-body::-webkit-scrollbar-thumb {
-  background: rgba(197, 168, 121, 0.35);
-  border-radius: 10px;
-}
-
-.ai-concierge-welcome {
-  padding: 25px 24px 20px;
-}
-
-.ai-concierge-welcome-icon {
-  width: 43px;
-  height: 43px;
-  display: grid;
-  place-items: center;
-  color: #c5a879;
-  background: rgba(197, 168, 121, 0.1);
-  border: 1px solid rgba(197, 168, 121, 0.22);
-  border-radius: 13px;
-  margin-bottom: 17px;
-}
-
-.ai-concierge-eyebrow {
-  color: #c5a879;
-  font-size: 10px;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  margin-bottom: 10px;
-}
-
-.ai-concierge-welcome h3 {
-  color: #f4f0e9;
-  font-family: "Playfair Display", serif;
-  font-size: 25px;
-  font-weight: 500;
-  margin: 0 0 10px;
-}
-
-.ai-concierge-welcome p {
-  color: #aaa49a;
-  font-size: 13px;
-  line-height: 1.7;
-  margin: 0;
-}
-
-.ai-concierge-divider {
-  height: 1px;
-  background: rgba(197, 168, 121, 0.16);
-  margin: 19px 0;
-}
-
-.ai-concierge-capability {
-  color: #c9c2b7;
-  font-size: 12px;
-  line-height: 1.9;
-}
-
-.ai-concierge-property-count {
-  color: #c5a879;
-  font-size: 11px;
-  margin-top: 15px;
-}
 
 .ai-concierge-suggestions {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-  margin-top: 18px;
+  margin-top: 22px;
+}
+
+.ai-concierge-suggestions-label {
+  flex-basis: 100%;
+  margin-bottom: 3px;
+  color: #89847c;
+  font-size: 8px;
+  letter-spacing: 1.6px;
 }
 
 .ai-concierge-suggestions button {
-  border: 1px solid rgba(197, 168, 121, 0.25);
-  background: rgba(197, 168, 121, 0.06);
-  color: #d8c7a9;
-  padding: 9px 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 11px;
+  border: 1px solid rgba(197, 168, 121, 0.24);
   border-radius: 20px;
+  background: rgba(197, 168, 121, 0.055);
+  color: #d8c7a9;
   font-family: inherit;
-  font-size: 11px;
+  font-size: 10px;
   cursor: pointer;
-  transition: background 0.25s ease, border-color 0.25s ease;
+  transition:
+    transform 0.25s ease,
+    background 0.25s ease,
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.ai-concierge-suggestions button svg {
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
 }
 
 .ai-concierge-suggestions button:hover {
-  background: rgba(197, 168, 121, 0.15);
-  border-color: #c5a879;
+  transform: translateY(-2px);
+  border-color: rgba(197, 168, 121, 0.65);
+  background: rgba(197, 168, 121, 0.14);
+  box-shadow: 0 5px 16px rgba(197, 168, 121, 0.08);
 }
 
-/* Conversation messages */
+.ai-concierge-suggestions button:hover svg {
+  transform: translate(2px, -2px);
+}
+
+/* =========================================
+   CONVERSATION MESSAGES
+========================================= */
 
 .ai-concierge-messages {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  padding: 18px 20px 22px;
+  gap: 18px;
+  padding: 22px 20px 25px;
 }
 
 .ai-concierge-message {
-  max-width: 88%;
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 7px;
+  max-width: 88%;
+  animation: conciergeMessageIn 0.48s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  will-change: opacity, transform;
 }
 
 .ai-concierge-message.user-message {
   align-self: flex-end;
+  animation-name: conciergeUserMessageIn;
+  transform-origin: bottom right;
 }
 
 .ai-concierge-message.assistant-message {
   align-self: flex-start;
+  animation-name: conciergeAssistantMessageIn;
+  transform-origin: bottom left;
+}
+
+@keyframes conciergeUserMessageIn {
+  from {
+    opacity: 0;
+    transform: translate(20px, 13px) scale(0.94);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+}
+
+@keyframes conciergeAssistantMessageIn {
+  from {
+    opacity: 0;
+    transform: translate(-16px, 13px) scale(0.96);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
 }
 
 .ai-message-label {
-  color: #c5a879;
-  font-size: 9px;
-  letter-spacing: 1.5px;
-  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--concierge-gold);
+  font-size: 8px;
+  letter-spacing: 1.45px;
+}
+
+.ai-message-label-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--concierge-gold);
+  box-shadow: 0 0 7px rgba(197, 168, 121, 0.5);
 }
 
 .ai-concierge-message p {
   margin: 0;
-  padding: 12px 14px;
-  border-radius: 12px;
+  padding: 13px 15px;
+  border-radius: 13px;
   font-size: 12px;
-  line-height: 1.7;
+  line-height: 1.8;
   white-space: pre-line;
+  overflow-wrap: anywhere;
+  word-break: normal;
 }
 
-.user-message p {
-  background: rgba(197, 168, 121, 0.16);
-  border: 1px solid rgba(197, 168, 121, 0.2);
-  color: #f1e8d8;
+.ai-concierge-message.user-message p {
+  border: 1px solid rgba(197, 168, 121, 0.25);
   border-bottom-right-radius: 3px;
+  background:
+    linear-gradient(
+      145deg,
+      rgba(197, 168, 121, 0.19),
+      rgba(197, 168, 121, 0.105)
+    );
+  color: #f1e8d8;
 }
 
-.assistant-message p {
-  background: #22211f;
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  color: #d3cec5;
+.ai-concierge-message.assistant-message p {
+  border: 1px solid rgba(255, 255, 255, 0.075);
   border-bottom-left-radius: 3px;
+  background:
+    linear-gradient(
+      145deg,
+      #26241f,
+      #201f1c
+    );
+  color: #d8d2c8;
 }
 
-/* Typing indicator */
+/* =========================================
+   TYPING INDICATOR
+========================================= */
+
+.ai-concierge-typing-message {
+  animation-duration: 0.35s;
+}
 
 .ai-concierge-typing {
   display: flex;
   align-items: center;
-  gap: 5px;
-  padding: 12px 15px;
+  gap: 6px;
   width: fit-content;
-  background: #22211f;
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  border-radius: 12px;
+  padding: 14px 16px;
+  border: 1px solid rgba(197, 168, 121, 0.12);
+  border-radius: 13px;
+  border-bottom-left-radius: 3px;
+  background: #25231f;
 }
 
 .ai-concierge-typing span {
-  width: 5px;
-  height: 5px;
+  width: 6px;
+  height: 6px;
   border-radius: 50%;
-  background: #c5a879;
-  animation: conciergeTyping 1s infinite ease-in-out;
+  background: var(--concierge-gold-light);
+  animation: conciergeTyping 1.05s infinite ease-in-out;
 }
 
 .ai-concierge-typing span:nth-child(2) {
@@ -542,23 +705,28 @@
 }
 
 @keyframes conciergeTyping {
-  0%, 60%, 100% {
+  0%,
+  60%,
+  100% {
     opacity: 0.35;
-    transform: translateY(0);
+    transform: translateY(0) scale(0.85);
   }
 
   30% {
     opacity: 1;
-    transform: translateY(-4px);
+    transform: translateY(-5px) scale(1.15);
   }
 }
 
-/* Message input */
+/* =========================================
+   INPUT AREA
+========================================= */
 
 .ai-concierge-input-area {
-  padding: 14px 18px 10px;
-  border-top: 1px solid rgba(197, 168, 121, 0.14);
-  background: #171715;
+  flex-shrink: 0;
+  padding: 14px 18px 11px;
+  border-top: 1px solid rgba(197, 168, 121, 0.15);
+  background: rgba(23, 23, 21, 0.96);
 }
 
 .ai-concierge-input-form {
@@ -567,25 +735,30 @@
   gap: 9px;
   padding: 6px 7px 6px 14px;
   border: 1px solid rgba(197, 168, 121, 0.25);
-  border-radius: 10px;
-  background: #20201d;
-  transition: border-color 0.25s ease;
+  border-radius: 11px;
+  background: #22211e;
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    background 0.3s ease;
 }
 
 .ai-concierge-input-form:focus-within {
-  border-color: rgba(197, 168, 121, 0.7);
+  border-color: rgba(197, 168, 121, 0.75);
+  background: #25231f;
+  box-shadow: 0 0 0 3px rgba(197, 168, 121, 0.07);
 }
 
 .ai-concierge-input-form input {
   flex: 1;
   min-width: 0;
+  padding: 10px 0;
   border: none;
   outline: none;
   background: transparent;
-  color: #f4f0e9;
+  color: var(--concierge-text);
   font-family: inherit;
   font-size: 12px;
-  padding: 9px 0;
 }
 
 .ai-concierge-input-form input::placeholder {
@@ -593,273 +766,194 @@
 }
 
 .ai-concierge-input-form button {
-  width: 35px;
-  height: 35px;
-  flex-shrink: 0;
   display: grid;
   place-items: center;
+  flex-shrink: 0;
+  width: 37px;
+  height: 37px;
   border: none;
-  border-radius: 8px;
-  background: #c5a879;
+  border-radius: 9px;
+  background: linear-gradient(145deg, #dfc69e, #b99666);
   color: #171715;
   cursor: pointer;
-  transition: background 0.2s ease, transform 0.2s ease;
+  transition:
+    background 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    opacity 0.25s ease;
 }
 
-.ai-concierge-input-form button:hover {
-  background: #ddc397;
-  transform: translateY(-1px);
+.ai-concierge-input-form button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  background: #ecd4ae;
+  box-shadow: 0 5px 15px rgba(197, 168, 121, 0.2);
+}
+
+.ai-concierge-input-form button:active:not(:disabled) {
+  transform: scale(0.92);
 }
 
 .ai-concierge-input-form button:disabled {
-  opacity: 0.4;
+  opacity: 0.38;
   cursor: not-allowed;
-  transform: none;
 }
 
 .ai-concierge-input-note {
+  display: block;
+  margin-top: 10px;
   color: #77736d;
-  font-size: 9px;
+  font-size: 8px;
+  letter-spacing: 1.3px;
   text-align: center;
-  margin-top: 9px;
 }
 
-/* Mobile layout */
+/* =========================================
+   FOOTER
+========================================= */
+
+.ai-concierge-footer {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 13px 15px;
+  border-top: 1px solid rgba(197, 168, 121, 0.1);
+  color: #89847c;
+  font-size: 8px;
+  letter-spacing: 1.35px;
+}
+
+.ai-concierge-footer svg {
+  color: var(--concierge-gold);
+}
+
+.ai-concierge-footer-line {
+  width: 20px;
+  height: 1px;
+  background: rgba(197, 168, 121, 0.4);
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
 
 @media (max-width: 600px) {
-  .ai-concierge-window {
-    width: min(390px, calc(100vw - 28px));
-    right: -7px;
-    bottom: 78px;
-    max-height: calc(100dvh - 110px);
+  .ai-concierge {
+    right: 18px;
+    bottom: 20px;
   }
 
-  .ai-concierge-chat-body {
-    max-height: calc(100dvh - 235px);
+  .ai-concierge-trigger {
+    width: 61px;
+    height: 61px;
+  }
+
+  .ai-concierge-trigger .ai-concierge-mark {
+    width: 39px;
+    height: 39px;
+  }
+
+  .ai-concierge-window {
+    right: -7px;
+    bottom: 80px;
+    width: min(410px, calc(100vw - 28px));
+    height: min(720px, calc(100dvh - 125px));
+    max-width: calc(100vw - 28px);
+    max-height: calc(100dvh - 125px);
+    min-height: 280px;
+    border-radius: 16px;
+  }
+
+  .ai-concierge-header {
+    padding: 16px 17px;
+  }
+
+  .ai-concierge-brand-icon {
+    width: 42px;
+    height: 42px;
   }
 
   .ai-concierge-welcome {
-    padding: 20px 18px 16px;
+    padding: 23px 19px 20px;
+  }
+
+  .ai-concierge-welcome h2 {
+    font-size: 32px;
   }
 
   .ai-concierge-messages {
-    padding: 15px 15px 20px;
+    gap: 15px;
+    padding: 17px 15px 22px;
+  }
+
+  .ai-concierge-message {
+    max-width: 92%;
   }
 
   .ai-concierge-input-area {
     padding: 12px 13px 9px;
   }
-}
 
-@media (prefers-reduced-motion: reduce) {
-  .ai-concierge-typing span {
-    animation: none;
+  .ai-concierge-footer {
+    padding: 11px 10px;
+    font-size: 7px;
+    letter-spacing: 1px;
+  }
+
+  .ai-concierge-tooltip {
+    display: none;
   }
 }
-
 
 /* =========================================
-   ESTORIA — LAYOUT & ANIMATION REFINEMENT
+   SHORT SCREEN PROTECTION
 ========================================= */
-
-/* Keep the entire concierge inside the screen */
-
-.ai-concierge-window {
-  display: flex;
-  flex-direction: column;
-  height: min(760px, calc(100dvh - 145px));
-  max-height: calc(100dvh - 145px);
-  min-height: 300px;
-}
-
-/* Header stays visible */
-
-.ai-concierge-header {
-  flex-shrink: 0;
-}
-
-/* Only the chat content scrolls */
-
-.ai-concierge-chat-body {
-  flex: 1;
-  min-height: 0;
-  max-height: none;
-  padding: 0;
-  overflow-x: hidden;
-  overflow-y: auto;
-  overscroll-behavior: contain;
-}
-
-/* Welcome screen */
-
-.ai-concierge-welcome {
-  padding: 27px 24px 24px;
-}
-
-.ai-concierge-welcome h2 {
-  font-size: 34px;
-  line-height: 1.2;
-  margin: 13px 0;
-}
-
-.ai-concierge-welcome p {
-  max-width: 100%;
-}
-
-/* Suggestions */
-
-.ai-concierge-suggestions button {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  transition:
-    transform 0.25s ease,
-    background 0.25s ease,
-    border-color 0.25s ease,
-    box-shadow 0.25s ease;
-}
-
-.ai-concierge-suggestions button:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 5px 15px rgba(197, 168, 121, 0.09);
-}
-
-/* Smooth message appearance */
-
-.ai-concierge-message {
-  animation: conciergeMessageIn 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-}
-
-@keyframes conciergeMessageIn {
-  from {
-    opacity: 0;
-    transform: translateY(12px) scale(0.98);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-/* Make assistant replies easier to read */
-
-.ai-concierge-message p {
-  overflow-wrap: anywhere;
-  word-break: normal;
-}
-
-.assistant-message p {
-  line-height: 1.8;
-}
-
-/* Input stays at the bottom */
-
-.ai-concierge-input-area {
-  flex-shrink: 0;
-}
-
-.ai-concierge-footer {
-  flex-shrink: 0;
-}
-
-/* Floating icon hover refinement */
-
-.ai-concierge-trigger {
-  animation: conciergeFloat 4s ease-in-out infinite;
-  transition:
-    box-shadow 0.35s ease,
-    background 0.35s ease,
-    border-color 0.35s ease;
-}
-
-.ai-concierge-trigger:hover {
-  animation-play-state: paused;
-  transform: translateY(-5px) scale(1.08);
-  border-color: #f0d6aa;
-  background: linear-gradient(145deg, #f0d9b4, #bd9866);
-  box-shadow:
-    0 14px 38px rgba(0, 0, 0, 0.5),
-    0 0 18px rgba(197, 168, 121, 0.35),
-    0 0 45px rgba(197, 168, 121, 0.2);
-}
-
-.ai-concierge-trigger:active {
-  transform: scale(0.94);
-}
-
-.ai-concierge-trigger svg {
-  transition: transform 0.35s ease;
-}
-
-.ai-concierge-trigger:hover svg {
-  transform: rotate(-12deg) scale(1.12);
-}
-
-/* Better close animation interaction */
-
-.ai-concierge-close:hover {
-  box-shadow: 0 0 15px rgba(197, 168, 121, 0.12);
-}
-
-/* Desktop screen height protection */
 
 @media (max-height: 750px) {
   .ai-concierge-window {
-    height: calc(100dvh - 135px);
-    max-height: calc(100dvh - 135px);
+    height: calc(100dvh - 130px);
+    max-height: calc(100dvh - 130px);
   }
 
   .ai-concierge-welcome {
-    padding-top: 18px;
+    padding-top: 19px;
     padding-bottom: 18px;
   }
 
   .ai-concierge-welcome-icon {
-    margin-bottom: 13px;
+    margin-bottom: 14px;
   }
 
   .ai-concierge-property-count {
-    margin-top: 16px;
+    margin-top: 15px;
+  }
+
+  .ai-concierge-suggestions {
+    margin-top: 15px;
   }
 }
 
-/* Mobile refinement */
-
-@media (max-width: 600px) {
-  .ai-concierge-window {
-    height: min(720px, calc(100dvh - 125px));
-    max-height: calc(100dvh - 125px);
-    min-height: 280px;
-    bottom: 76px;
-  }
-
-  .ai-concierge-chat-body {
-    max-height: none;
-  }
-
-  .ai-concierge-welcome {
-    padding: 21px 18px;
-  }
-
-  .ai-concierge-welcome h2 {
-    font-size: 30px;
-  }
-}
-
-/* Reduced motion accessibility */
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
 
 @media (prefers-reduced-motion: reduce) {
-  .ai-concierge-message {
-    animation: none;
+  .ai-concierge-trigger,
+  .ai-concierge-trigger-glow,
+  .ai-concierge-status-dot,
+  .ai-concierge-window,
+  .ai-concierge-welcome,
+  .ai-concierge-message,
+  .ai-concierge-typing span {
+    animation: none !important;
   }
 
-  .ai-concierge-trigger:hover {
-    transform: none;
-  }
-
-  .ai-concierge-trigger svg {
-    transition: none;
+  .ai-concierge-trigger,
+  .ai-concierge-trigger *,
+  .ai-concierge-close,
+  .ai-concierge-suggestions button,
+  .ai-concierge-input-form button {
+    transition: none !important;
   }
 }
-
