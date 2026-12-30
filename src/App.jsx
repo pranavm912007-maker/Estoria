@@ -1,3 +1,4 @@
+
 import { useEffect, useRef, useState } from "react";
 
 import Navbar from "./components/Navbar";
@@ -31,22 +32,46 @@ function App() {
 
   const previousScrollPosition = useRef(0);
 
+  // Track previous selections to prevent automatic scrolling on initial load.
+  const previousSelection = useRef({
+    selectedProperty,
+    selectedTourId,
+    selectedViewingProperty,
+    selectedMapProperty,
+  });
+
   useEffect(() => {
-    if (selectedProperty) {
+    const previous = previousSelection.current;
+
+    const propertyChanged = previous.selectedProperty !== selectedProperty;
+    const tourChanged = previous.selectedTourId !== selectedTourId;
+    const viewingChanged =
+      previous.selectedViewingProperty !== selectedViewingProperty;
+    const mapChanged = previous.selectedMapProperty !== selectedMapProperty;
+
+    // Update previous selections before performing any scrolling.
+    previousSelection.current = {
+      selectedProperty,
+      selectedTourId,
+      selectedViewingProperty,
+      selectedMapProperty,
+    };
+
+    if (selectedProperty && propertyChanged) {
       window.scrollTo({ top: 0, behavior: "smooth" });
-    } else if (selectedViewingProperty) {
+    } else if (selectedViewingProperty && viewingChanged) {
       requestAnimationFrame(() => {
         document.getElementById("private-viewing")?.scrollIntoView({
           behavior: "smooth",
         });
       });
-    } else if (selectedMapProperty) {
+    } else if (selectedMapProperty && mapChanged) {
       requestAnimationFrame(() => {
         document.getElementById("location-map")?.scrollIntoView({
           behavior: "smooth",
         });
       });
-    } else if (selectedTourId) {
+    } else if (selectedTourId && tourChanged) {
       requestAnimationFrame(() => {
         document.getElementById("virtual-tour")?.scrollIntoView({
           behavior: "smooth",
@@ -155,7 +180,6 @@ function App() {
         </main>
       )}
 
-      {/* GLOBAL AI CONCIERGE */}
       <AIConcierge
         properties={properties}
         visible={!showIntro}
